@@ -15,6 +15,8 @@ The image is a two-part EnCase file. Before any analysis I hashed both parts and
 
 Both matched, so the image downloaded whole and was not altered. Only then did I open it.
 
+![PowerShell Get-FileHash output for both image parts, matching the published MD5 values](images/01-hash-verification.png)
+
 ## Workstation
 
 A Windows 11 VM with Autopsy 4.23.1 as the main tool, FTK Imager for loading and verifying images, Volatility 3 in WSL/Ubuntu, and Eric Zimmerman's tools. Antivirus was told to exclude the case and tools folders so it couldn't quarantine evidence, the time zone was set to UTC so every tool reported one standard time, and a clean snapshot was saved to reset for the next case.
@@ -35,6 +37,8 @@ Most answers come from the registry hives in `C:\WINDOWS\system32\config` (SOFTW
 | Last logon | Mr. Evil, 27 Aug 2004, 15:08:23 UTC | SAM F value, last-logon FILETIME, 38 minutes before shutdown |
 | Last shutdown | 27 Aug 2004, 15:46:33 UTC | SYSTEM → Windows → ShutdownTime (FILETIME), matched by the hive files' last-modified times |
 
+![Autopsy showing the SOFTWARE hive CurrentVersion values: ProductName Windows XP, RegisteredOwner Greg Schardt, InstallDate](images/02-registry-owner-install.png)
+
 ### The link between the suspect and the laptop
 
 The key artifact is `irunin.ini` in `C:\Program Files\Look@LAN`, the config file of a network scanner installed on the machine. It records, in one place:
@@ -42,6 +46,8 @@ The key artifact is `irunin.ini` in `C:\Program Files\Look@LAN`, the config file
 - `%USERNAME%=Greg Schardt` and `%LANUSER%=Mr. Evil` — the suspect's real name and the user account, recorded as the same person
 - `%ISUSERNTADMIN%=TRUE` — that user had administrator rights
 - `%LANIP%=192.168.1.111` and `%LANNIC%=0010a4933e09` — the IP and MAC the laptop had when the tool was installed
+
+![The irunin.ini strings in Autopsy: LANUSER Mr. Evil, LANIP 192.168.1.111, LANNIC 0010a4933e09, ISWINXP and ISUSERNTADMIN both TRUE](images/03-irunin-link.png)
 
 So the registered owner (Greg Schardt), the only user-made account (Mr. Evil), and administrator rights all resolve to one person. The MAC's first three bytes (`00:10:A4`) belong to Xircom, matching one of the two network cards on the machine; the other card is a Compaq WL110 wireless PC Card, which matches the wireless card found with the laptop.
 
@@ -57,6 +63,8 @@ So the registered owner (Greg Schardt), the only user-made account (Mr. Evil), a
 | 123WASP | recover stored Windows passwords |
 | Anonymizer | hide the user's identity online |
 | Look@LAN, Whois | scan and look up hosts |
+
+<img src="images/04-hacking-tools.png" width="280" alt="The installed-programs tree in Autopsy: Anonymizer, Cain, Ethereal, Network Stumbler, Whois, Look@LAN"> <img src="images/05-wireless-card.png" width="620" alt="NetworkCards registry key showing a Compaq WL110 Wireless LAN PC Card">
 
 Look@LAN is the one with evidence of use, not just installation: its `irunin.ini` was written when the tool ran, and it captured the account, host and network details above.
 

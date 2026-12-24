@@ -12,6 +12,8 @@ Memory is volatile evidence, so the handling matters as much as the analysis. Th
 - Profile used for the rest of the analysis: `Win7SP1x64`
 - Image captured 2015-10-12, 11:41:31 UTC
 
+![Volatility imageinfo output listing the suggested Win7SP1x64 profile and the capture time](images/06-memory-profile.png)
+
 ## What was running (`pslist`)
 
 | Question | Answer |
@@ -19,6 +21,8 @@ Memory is volatile evidence, so the handling matters as much as the analysis. Th
 | Browsers open at capture | Google Chrome (`chrome.exe`, PIDs 3564, 4316, 3120) and Internet Explorer (`iexplore.exe`, PIDs 768, 4352, 3684) |
 | Process using PID 3780 | Adobe Acrobat Reader (`AcroRd32.exe`) |
 | Tool used to capture memory | FTK Imager (`FTK Imager.exe`, PID 3460), started 30 seconds before the image time |
+
+![Volatility pslist filtered to the browsers, AcroRd32 (PID 3780) and FTK Imager (PID 3460)](images/07-memory-pslist.png)
 
 Seeing the acquisition tool itself in the process list, started just before the capture timestamp, is a good consistency check: the image is of the machine at the time it says it is.
 
@@ -29,6 +33,8 @@ The lab pointed to PID 340 as `smss.exe`, but in this image `smss.exe` is PID 30
 ## Network connections (`netscan`)
 
 There were 139 established connections at capture. Internet Explorer (PID 4352) had three connections to `173.194.121.25` on port 443 (HTTPS). That address belongs to Google (ASN 15169), so IE was connected to Google.
+
+![Volatility netscan filtered to 173.194.121.25, showing established iexplore.exe connections on port 443](images/08-memory-netscan.png)
 
 ## What this case shows
 
