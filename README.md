@@ -23,6 +23,8 @@ Autopsy and The Sleuth Kit, FTK Imager, Volatility, RegRipper, Eric Zimmerman's 
 
 Disk imaging and verification · NTFS and registry analysis · deleted-file recovery · memory acquisition and analysis · network-capture analysis · email-header analysis · file-signature and EXIF examination · timeline building.
 
+The full methodology — acquisition and hashing, disk and registry analysis, network and email forensics, and memory analysis with Volatility — is written up in [techniques/forensics-techniques.md](techniques/forensics-techniques.md).
+
 **Mahir Vahora** · [github.com/mahirv099](https://github.com/mahirv099)
 
 Everything here uses public training images, analyzed read-only.
